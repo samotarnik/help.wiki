@@ -12,6 +12,7 @@ cmd | desc
 ### admin
 cmd | desc
 ----|----
+`select database();` | show currently selected database
 `select * from mysql.user;` | show all users
 `create database kekec_production character set utf8 collate utf8_general_ci;` | pretty standard create
 `mysql -u kekec -p -h localhost kekec_production < kekec.dump` | pretty standard import of a dump
