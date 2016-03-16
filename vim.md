@@ -18,6 +18,7 @@ mapping | desc
 ---|---
 `j`, `k` | move up/down one line
 `H`,`M`,`L` | move (**H**)igh, (**M**)iddle, or (**L**)ow within the viewport
+`zt`,`zz`,`zb` | change viewport so that current line **t**opmost, in **z**e middle, **b**ottommost
 `/`     | search
 `n`, `N` | repeat last search down/up the file
 `N`	| repeat last search in opposite direction
