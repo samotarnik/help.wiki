@@ -45,9 +45,9 @@ fdisk -l
 dd bs=1M if=/dev/zero of=/dev/mapper/container status=progress
 cryptsetup luksClose container
 
-# create 3 partitions as in:
+# create 2 partitions as in:
 # https://wiki.archlinux.org/index.php/Dm-crypt/Encrypting_an_entire_system#Btrfs_subvolumes_with_swap
-# one for efi boot, one for swap, third as system
+# one for efi boot, one as system
 
 gdisk /dev/nvme0n1
 
@@ -60,12 +60,6 @@ Hex code EF00
 n (Add a new partition)
 Partition number 2
 First sector 1050624 (default)
-Last sector +20G
-Hex code 8300
-
-n (Add a new partition)
-Partition number 3
-First sector (default)
 Last sector (press Enter to use remaining disk)
 Hex code 8300
 
@@ -73,9 +67,9 @@ w
 Y
 
 
-# crypted btrfs on p3
-cryptsetup -y -v luksFormat /dev/nvme0n1p3
-cryptsetup open /dev/nvme0n1p3 cryptroot
+# crypted btrfs on p2
+cryptsetup -y -v luksFormat /dev/nvme0n1p2
+cryptsetup open /dev/nvme0n1p2 cryptroot
 mkfs -t btrfs -L one /dev/mapper/cryptroot
 mount -t btrfs -o compress=lzo /dev/mapper/cryptroot /mnt
 
@@ -104,7 +98,7 @@ mkdir -p /mnt/boot/efi
 mount /dev/nvme0n1p1 /mnt/boot/efi
 
 # continue w/ base
-pacstrap /mnt base btrfs-progs vim sudo zsh zsh-completions grml-zsh-config grub efibootmgr
+pacstrap /mnt base btrfs-progs vim sudo zsh zsh-completions grml-zsh-config
 
 # next steps
 genfstab -p /mnt >> /mnt/etc/fstab
@@ -126,15 +120,10 @@ echo LANG=en_US.UTF-8 > /etc/locale.conf
 
 # networking?
 
-# configure mkinitcpio
-dd bs=512 count=4 if=/dev/urandom of=/crypto_keyfile.bin
-chmod 000 /crypto_keyfile.bin
-cryptsetup luksAddKey /dev/nvme0n1p3 /crypto_keyfile.bin
 
 # add stuff to /etc/mkinitcpio.conf
 HOOKS="... encrypt ... filesystems ..."
 BINARIES="/usr/bin/btrfsck"
-FILES="/crypto_keyfile.bin"
 
 # Create a new initial RAM disk with:
 mkinitcpio -p linux
@@ -142,15 +131,14 @@ mkinitcpio -p linux
 # set root password
 passwd
 
-# Configuring the boot loader: add the following lines to /etc/default/grub
-GRUB_CMDLINE_LINUX="...cryptdevice=/dev/disk/by-uuid/UUID:cryptroot..."
-GRUB_ENABLE_CRYPTODISK=y
+# check efi vars are present
+efivar -l
 
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=grub --recheck
-grub-mkconfig -o /boot/grub/grub.cfg
+# install bootloader
+bootctl --path=/mnt/boot/efi install
 
-# configure swap
-# https://wiki.archlinux.org/index.php/Dm-crypt/Swap_encryption
+# configure bootloader
+
 
 Ctrl+D
 umount -R /mnt
