@@ -55,6 +55,20 @@
 | **Large Module** | same as **Long Method** (i.e. **Greedy Module**) | fix smells like **Long Method**, **Data Clump** and **Temporary Fields** first, then [_Extract Class_](http://refactoring.com/catalog/extractClass.html), [_Extract Module_](http://refactoring.com/catalog/extractModule.html), [_Extract Subclass_](http://refactoring.com/catalog/extractSubclass.html), or [_Duplicate Observed Data_](http://refactoring.com/catalog/duplicateObservedData.html) (if it's a GUI class) |
 | **Long Parameter List** | might again indicate multiple responsibilities. or if the parameters have no meaningful grouping, it might indicate that the method is a poor abstraction in the problem domain. also, it means a large coupling between the caller and the callee. lastly, it can lead to bugs with passing order. | either (1) [_Replace Parameter with Method_](http://refactoring.com/catalog/replaceParameterWithMethod.html), (2) send an entire object as the parameter ([_Preserve Whole Object_](http://refactoring.com/catalog/preserveWholeObject.html)) or (3) group parameters into a data structure/object ([_Introduce Parameter Object_](http://refactoring.com/catalog/introduceParameterObject.html))
 
+#### Names
+
+* good names are important because they
+  - provide a vocabulary for discussing our domain
+  - communicate intent
+  - support subtle expectations about how the system works
+  - support each other in a system of names
+* use a thesaurus
+* use verbs for manipulators, and nouns and/or adjectives for accessors
 
 
+| Smell | Why it's bad | What to do |
+| --- | --- | --- |
+| **Type Embedded in Name**  | unless it's there to distinguish from sth. else, it's just duplicate information that needs to be kept in sync on changes and creates cognitive drag | [_Rename Method_](http://refactoring.com/catalog/renameMethod.html) (field/variable/paramter) to sth. that expresses intent without being tied to a type |
+| **Uncommunicative Name** | poor names (e.g. two-character names, names w/ vowels omitted, abbreviations, numbered names) slow down the reader by forcing her to (mis)interpret them to build a mental picture. they can also be more difficult to change (e.g. via search and replace). | rename |
+| **Inconsistent Names** | using different names for the same thing introduces confusion. it may also hide duplication. | rename. also, introduce conventions, project dictionaries, etc. |
 
