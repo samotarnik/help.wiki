@@ -39,3 +39,34 @@
 * a **goroutine** is a concurrent function execution. a _channel_ is a communication mechanism that allows one goroutine to pass values of a specified type to another goroutine.
 * when one goroutine sends on a channel, it blocks until another goroutine receives (attempts receive operation) at which point the value is transferred and both goroutines proceed.
 * the `switch` statement does not require an operand, it can simply list cases each of which is a boolean expression.
+
+## 2 program structure
+* naming rule for functions, variables, constants, types, statement labels, packages: a name begins with a letter (i.e. anything the Unicode deems a letter) or an underscore and may have any number of additional letters, digits and underscores. names are case sensitive.
+* go has 25 keywords
+```
+break      default      func      interface      select
+case       defer        go        map            struct
+chan       else         goto      package        switch
+const      fallthrough  if        range          type
+continue   for          import    return         var
+```
+
+* additionally, there are also **predeclared names** for built-in constants, types, functions. these are not reserved and can be used as names in declarations but this is bad practice.
+  - constants: `true  false  iota  nil`
+  - types: 
+  ```
+  int  int8  int16  int32  int64
+  uint uint8 uint16 uint32 uint64 uintptr
+  float32 float64 complex64 complex128
+  bool byte rune string error
+  ```
+  - functions: `make len cap new append copy close delete complex real imag panic recover`
+* if an entity name (in a package) begins with an upper-case letter that entity is _exported_, i.e. visible and accessible outside of that package.
+* package names are always in lower case.
+* style: "camel case" is preferred. acronyms are always rendered in the same case (yes: `htmlEscape, escapeHTML, HTMLEscape`; no: `HtmlEscape, escapeHtml`)
+* **reference types**: slice, pointer, map, channel, function.
+* all variables are initialized, if not explicitly by an expression then by a **zero value**. these are
+  - `0` for numbers
+  - `false` for booleans
+  - `""` for strings
+  - `nil` for interfaces and reference types
