@@ -51,7 +51,7 @@ const      fallthrough  if        range          type
 continue   for          import    return         var
 ```
 
-* additionally, there are also **predeclared names** for built-in constants, types, functions. these are not reserved and can be used as names in declarations but this is bad practice.
+* additionally, there are also **predeclared names** for built-in constants, types, functions. these are not reserved and can be used as names in declarations but this is bad practice. the overwritten name (e.g. function) becomes unavailable in the scope of the declared variable (!).
   - constants: `true  false  iota  nil`
   - types: 
   ```
@@ -70,3 +70,6 @@ continue   for          import    return         var
   - `false` for booleans
   - `""` for strings
   - `nil` for interfaces and reference types
+
+#### pointers
+* a _variable_ is a piece of storage containing a value. not all vars have names, some are identified by expressions, e.g. `x[i]`. name or expression read the value of a variable. unless they are on the left in an assignment.
